@@ -9,36 +9,61 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* 隠しページ：トップページの白を赤に塗り替えた版。中身は未定なので、コウモリと月と一言だけ */
-:root{color-scheme:dark;--bg:#0b0b0c;--ink:#e0313b;--mid:#8a3a40}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "DotGothic16","Pixelify Sans",system-ui,sans-serif;overflow:hidden;
+/* 隠しページ：トップの白を赤に塗り替えた版。上に赤い月とコウモリ、下に小さな日記を積み上げる
+   日記を足すときは diary.json の先頭に { "date":"YYYY-MM-DD", "title":"…", "body":"…" } を追加 */
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#e0313b;--soft:#d9a7ab;--mid:#8a3a40;--line:#4a1a1f;--card:#120c0d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--soft);font:14px/1.8 "DotGothic16","Pixelify Sans",system-ui,sans-serif;overflow-x:clip;
   background-image:radial-gradient(#ff2a3a12 1px,transparent 1px);background-size:6px 6px}
-.art{position:fixed;inset:0;pointer-events:none}
-.art svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;shape-rendering:crispEdges}
-.art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0b0b0c00 30%,#0b0b0cc0 100%)}
+
+/* 扉：赤い月とコウモリ */
+.top{position:relative;height:min(64vh,540px);min-height:340px;display:grid;place-items:end center;padding:0 16px 40px;overflow:hidden}
+.top svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;shape-rendering:crispEdges}
+.top::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0b0b0c00 35%,#0b0b0cb0 100%),linear-gradient(0deg,#0b0b0c 0,#0b0b0c00 30%);pointer-events:none}
 .bat{animation:fly 3.2s steps(4) infinite alternate}
 @keyframes fly{from{transform:translateY(0)}to{transform:translateY(3px)}}
-main{position:relative;z-index:1;height:100%;display:grid;place-items:end center;padding:0 16px max(14vh,72px)}
-@media(orientation:portrait){.art svg{top:8vh}main{place-items:start center;padding-top:calc(8vh + 78vw)}}
-h1{margin:0;font-weight:400;font-size:clamp(34px,7vw,64px);letter-spacing:.08em;text-shadow:0 0 18px #e0313b55;
+h1{position:relative;z-index:1;margin:0;font-weight:400;font-size:clamp(30px,6vw,52px);letter-spacing:.08em;color:var(--ink);text-shadow:0 0 18px #e0313b55;
   opacity:0;animation:appear 2.4s ease-out .6s forwards}
 @keyframes appear{to{opacity:1}}
+
+/* 日記 */
+.diary{max-width:640px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+.dh{display:flex;align-items:center;gap:10px;margin:0 0 22px;font:400 18px/1 "Pixelify Sans","DotGothic16",sans-serif;color:var(--ink);letter-spacing:.12em}
+.dh::before{content:"";width:10px;height:10px;background:var(--ink);transform:rotate(45deg);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--ink)}
+.dh::after{content:"";flex:1;border-top:2px dashed var(--line)}
+.list{display:grid;gap:22px}
+.entry{position:relative;background:var(--card);border:2px solid var(--line);padding:14px 16px 16px;box-shadow:5px 5px 0 #1d0d0f}
+.entry::before,.entry::after{content:"";position:absolute;width:6px;height:6px;background:var(--ink);top:-4px;left:-4px}
+.entry::after{top:auto;left:auto;right:-4px;bottom:-4px}
+.eh{display:grid;gap:2px;padding-bottom:8px;margin-bottom:10px;border-bottom:1px dotted var(--mid)}
+.eh time{font:400 13px/1.4 "Pixelify Sans",monospace;color:var(--mid);letter-spacing:.06em}
+.eh time::before{content:"✝ ";color:var(--ink)}
+.eh b{font-weight:400;font-size:15px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.entry p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.empty{color:var(--mid);text-align:center}
+footer{padding:36px 0 48px;text-align:center;color:var(--mid);font-size:12px}
+footer span{display:block;font:22px/1 "Pixelify Sans",sans-serif;color:var(--ink);margin-bottom:8px}
+@media(orientation:portrait){.top{height:calc(76vw + 120px);min-height:0;padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){.bat{animation:none}h1{animation:none;opacity:1}}
 </style>
 </head>
 <body>
-<div class="art" aria-hidden="true">
-  <svg id="scene" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"></svg>
-</div>
-<main><h1>見たわね……？</h1></main>
+<header class="top">
+  <svg id="scene" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <h1>見たわね……？</h1>
+</header>
+
+<main class="diary">
+  <h2 class="dh">diary</h2>
+  <div class="list" id="list"><p class="empty">……</p></div>
+</main>
+<footer><span>✝</span>ここで見たことは、ないしょね。</footer>
+
 <script>
 {
 /* ドット絵：1文字=1ドット。 .=透明 #=指定色 +=暗い赤 */
 const bat=["#..........#","##........##","###.#..#.###","############","#####++#####",".####++####.","..#..##..#..","......#....."];
 const px=(map,ox,oy,s,col)=>map.map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s}" height="${s}" fill="${c==='#'?col:'#5a1a1f'}"/>`).join('')).join('');
-/* 赤い満月 */
 let moon='';
 for(let y=0;y<90;y++)for(let x=50;x<110;x++){
   const d=Math.hypot(x-80,y-36);
@@ -46,15 +71,23 @@ for(let y=0;y<90;y++)for(let x=50;x<110;x++){
 }
 const crater=[[73,30,3],[86,40,4],[77,44,1],[88,27,2],[70,40,1]].map(([x,y,r])=>`<rect x="${x}" y="${y}" width="${r+1}" height="${r+1}" fill="#b5252e"/>`).join('');
 let stars='';[[6,8],[14,26],[22,6],[34,40],[40,14],[52,62],[64,6],[118,10],[128,30],[140,8],[150,52],[104,66],[24,70],[146,76],[10,52],[132,64]].forEach(([x,y])=>stars+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#e0313b"/>`);
+const sc=document.getElementById('scene'),top=sc.parentElement;
 /* 縦長の画面では絵を上に寄せて、月とコウモリが全部入るようにする */
-const sc=document.getElementById('scene');
-const fit=()=>{const tall=innerHeight>innerWidth;sc.setAttribute('viewBox',tall?'30 0 100 90':'0 0 160 90');sc.setAttribute('preserveAspectRatio',tall?'xMidYMin meet':'xMidYMid slice')};
+const fit=()=>{const tall=top.clientHeight>top.clientWidth;sc.setAttribute('viewBox',tall?'30 0 100 76':'0 0 160 90');sc.setAttribute('preserveAspectRatio',tall?'xMidYMin meet':'xMidYMid slice')};
 fit();addEventListener('resize',fit);
 sc.innerHTML=`${stars}${moon}${crater}`+
  `<g class="bat">${px(bat,74,36,1,'#0b0b0c')}</g>`+
  `<g class="bat" style="animation-delay:-1.4s">${px(bat,104,20,1,'#7a2229')}</g>`+
  `<g class="bat" style="animation-delay:-.7s">${px(bat,44,28,1,'#4a1a1e')}</g>`+
  `<g class="bat" style="animation-delay:-2.1s">${px(bat,58,12,1,'#5e1d23')}</g>`;
+
+/* 日記（diary.json から並べる。新しいものが上） */
+const list=document.getElementById('list');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('diary.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!Array.isArray(d)||!d.length){list.innerHTML='<p class="empty">まだ、なにもない……</p>';return}
+  list.innerHTML=d.map(x=>`<article class="entry"><header class="eh"><time datetime="${esc(x.date)}">${esc(String(x.date).replace(/-/g,'/'))}</time><b>${esc(x.title)}</b></header><p>${esc(x.body)}</p></article>`).join('');
+}).catch(()=>{list.innerHTML='<p class="empty">読み込めなかった……</p>'});
 }
 </script>
 </body>
