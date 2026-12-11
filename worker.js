@@ -173,6 +173,38 @@ async function markInbox(env, id, status) {
   }
 }
 
+// ── アクセスカウンター（あなたは〇番目のお客様です）
+// 同じ通信元は1日1回だけ数える。IPそのものは保存せず、日ごとに変わる目印だけ
+let counterReady = false;
+async function ensureCounter(db) {
+  if (counterReady) return;
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS counter (id INTEGER PRIMARY KEY CHECK (id = 1), n INTEGER NOT NULL)`),
+    db.prepare(`INSERT OR IGNORE INTO counter (id, n) VALUES (1, 0)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS visits (sender TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (sender, day))`),
+  ]);
+  counterReady = true;
+}
+
+async function handleVisit(request, env) {
+  if (!env.DB) return json(503, { error: "not_ready" });
+  await ensureCounter(env.DB);
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // 日本の日付
+  if (request.method === "POST" && ip) {
+    const sender = (await sha256("visit|" + ip + "|" + day)).slice(0, 32);
+    const ins = await env.DB.prepare(`INSERT OR IGNORE INTO visits (sender, day) VALUES (?1, ?2)`).bind(sender, day).run();
+    if (ins.meta && ins.meta.changes > 0) {
+      await env.DB.batch([
+        env.DB.prepare(`UPDATE counter SET n = n + 1 WHERE id = 1`),
+        env.DB.prepare(`DELETE FROM visits WHERE day < ?1`).bind(day),
+      ]);
+    }
+  }
+  const row = await env.DB.prepare(`SELECT n FROM counter WHERE id = 1`).first();
+  return json(200, { n: row ? row.n : 0 });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -180,6 +212,15 @@ export default {
       if (request.method !== "POST") return json(405, { error: "method_not_allowed" });
       try {
         return await handleQuestion(request, env, ctx);
+      } catch (e) {
+        console.error(e);
+        return json(500, { error: "server_error" });
+      }
+    }
+    if (url.pathname === "/api/visit") {
+      if (request.method !== "POST" && request.method !== "GET") return json(405, { error: "method_not_allowed" });
+      try {
+        return await handleVisit(request, env);
       } catch (e) {
         console.error(e);
         return json(500, { error: "server_error" });
