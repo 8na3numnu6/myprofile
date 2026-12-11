@@ -97,6 +97,8 @@ dl.book{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
 .qrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .count{font-size:13px;color:var(--mid);font-variant-numeric:tabular-nums}
 .count.over{color:#ff8f8f}
+.ts{margin-top:12px;min-height:0}
+.ts:empty{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .status{min-height:1.7em;margin:12px 0 0;font-size:15px}
 
@@ -188,6 +190,7 @@ footer{padding:40px 0 56px;text-align:center;color:var(--mid);font-size:13px;bor
     <label for="qbody">名前なしで届くよ。読めるのはてらこだけ。</label>
     <textarea id="qbody" name="body" maxlength="300" placeholder="なんでもどうぞ（300文字まで・URLは送れません）" required></textarea>
     <div class="hp" aria-hidden="true"><label for="qweb">このらんは空のままにしてね</label><input id="qweb" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="ts" id="qts"></div>
     <div class="qrow">
       <span class="count" id="qcount">0 / 300</span>
       <button class="btn solid" id="qsend" type="submit">そっと送る</button>
@@ -376,11 +379,23 @@ fetch('qa.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(Arra
 const form=document.getElementById('qform'),ta=document.getElementById('qbody'),hp=document.getElementById('qweb'),
       sendBtn=document.getElementById('qsend'),status=document.getElementById('qstatus'),count=document.getElementById('qcount');
 const MAX=300,WAIT=60*1000,KEY='teraco-q-last';
+/* ロボット確認（Cloudflare Turnstile）。サイトキーは公開して大丈夫な値 */
+const TURNSTILE_SITEKEY='';
+let tsId=null;
+const tsBox=document.getElementById('qts');
+if(TURNSTILE_SITEKEY){
+  window.onTsLoad=()=>{tsId=turnstile.render(tsBox,{sitekey:TURNSTILE_SITEKEY,theme:'dark',language:'ja',size:'flexible'})};
+  const sc=document.createElement('script');
+  sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTsLoad&render=explicit';
+  sc.async=true;sc.defer=true;document.head.appendChild(sc);
+}
+const tsToken=()=>{try{return tsId!==null?turnstile.getResponse(tsId)||'':''}catch(e){return ''}};
+const tsReset=()=>{try{if(tsId!==null)turnstile.reset(tsId)}catch(e){}};
 const say=t=>{status.textContent=t};
 const lastSent=()=>{try{return +localStorage.getItem(KEY)||0}catch(e){return 0}};
 const upd=()=>{const n=[...ta.value].length;count.textContent=`${n} / ${MAX}`;count.classList.toggle('over',n>MAX)};
 ta.addEventListener('input',upd);upd();
-const msg={empty:'質問を書いてから送ってね。',too_long:`${MAX}文字までだよ。`,no_links:'URLは送れないよ。ごめんね。',slow_down:'続けて送りすぎかも。少し時間をおいてね。',busy:'いま混みあってるみたい。少し時間をおいてね。',not_ready:'ただいま準備中…もうすぐ送れるようになるよ。'};
+const msg={empty:'質問を書いてから送ってね。',too_long:`${MAX}文字までだよ。`,no_links:'URLは送れないよ。ごめんね。',slow_down:'続けて送りすぎかも。少し時間をおいてね。',busy:'いま混みあってるみたい。少し時間をおいてね。',not_ready:'ただいま準備中…もうすぐ送れるようになるよ。',captcha:'ロボット確認がうまくいかなかった…少し待つか、再読み込みしてもう一度ためしてね。',too_large:`${MAX}文字までだよ。`};
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const body=ta.value.trim();
@@ -389,16 +404,18 @@ form.addEventListener('submit',async e=>{
   if(/(https?:\/\/|www\.)/i.test(body)){say(msg.no_links);return}
   const wait=WAIT-(Date.now()-lastSent());
   if(wait>0){say(`続けて送るときは、あと${Math.ceil(wait/1000)}秒待ってね。`);return}
+  const tok=tsToken();
+  if(TURNSTILE_SITEKEY&&!tok){say('ロボット確認が終わるまで、ちょっとだけ待ってね。');return}
   sendBtn.disabled=true;say('送信中…');
   try{
-    const r=await fetch('/api/question',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body,website:hp.value})});
+    const r=await fetch('/api/question',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body,website:hp.value,turnstile:tok})});
     const d=await r.json().catch(()=>({}));
     if(r.ok){
       try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}
       form.reset();upd();say('届いたよ。ありがとう！');
     }else{say(msg[d.error]||'うまく送れなかった…時間をおいてもう一度ためしてね。')}
   }catch(err){say('通信できなかった…電波のいいところでもう一度ためしてね。')}
-  finally{sendBtn.disabled=false}
+  finally{sendBtn.disabled=false;tsReset()}
 });
 }
 </script>

@@ -1,6 +1,7 @@
 // 質問フォームの受け付け係（Cloudflare Worker）
 // ・ページや画像はそのまま配信（ASSETS）
 // ・POST /api/question だけここで受け取り、D1 データベース（DB）にしまう
+// ・TURNSTILE_SECRET（秘密）があれば、ロボット確認に通った送信だけ受け付ける
 // ・GITHUB_TOKEN（秘密）があれば、非公開の受付箱 INBOX_REPO に Issue としてコピーを入れる
 // ・質問を「読む」窓口はページには作らない。読むのは受付箱か Cloudflare の管理画面（D1 → Console）
 
@@ -52,9 +53,15 @@ async function handleQuestion(request, env, ctx) {
     return json(403, { error: "bad_origin" });
   }
 
+  // 大きすぎる送信はお断り（質問300文字なら 4KB で十分）
+  const len = Number(request.headers.get("content-length") || 0);
+  if (len > 4096) return json(413, { error: "too_large" });
+
   let data;
   try {
-    data = await request.json();
+    const raw = await request.text();
+    if (raw.length > 4096) return json(413, { error: "too_large" });
+    data = JSON.parse(raw);
   } catch {
     return json(400, { error: "bad_request" });
   }
@@ -66,6 +73,14 @@ async function handleQuestion(request, env, ctx) {
   if (!body) return json(400, { error: "empty" });
   if ([...body].length > MAX_LEN) return json(400, { error: "too_long" });
   if (/(https?:\/\/|www\.)/i.test(body)) return json(400, { error: "no_links" });
+
+  // ロボット確認（Cloudflare Turnstile）。TURNSTILE_SECRET が入っているときだけ必須にする
+  if (env.TURNSTILE_SECRET) {
+    const token = typeof data.turnstile === "string" ? data.turnstile : "";
+    if (!token) return json(400, { error: "captcha" });
+    const ok = await verifyTurnstile(env, token, request.headers.get("cf-connecting-ip"));
+    if (!ok) return json(403, { error: "captcha" });
+  }
 
   await ensureTable(env.DB);
 
@@ -95,6 +110,25 @@ async function handleQuestion(request, env, ctx) {
   }
 
   return json(200, { ok: true });
+}
+
+async function verifyTurnstile(env, token, ip) {
+  const form = new FormData();
+  form.append("secret", String(env.TURNSTILE_SECRET).trim());
+  form.append("response", token);
+  if (ip) form.append("remoteip", ip);
+  try {
+    const r = await fetch(env.TURNSTILE_VERIFY_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: form,
+    });
+    const d = await r.json();
+    if (!d.success) console.error("turnstile failed", JSON.stringify(d["error-codes"] || []));
+    return d.success === true;
+  } catch (e) {
+    console.error("turnstile error", e);
+    return false;
+  }
 }
 
 async function copyToInbox(env, id, body, now) {

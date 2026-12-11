@@ -19,7 +19,7 @@ Cloudflare の管理画面 → Storage & Databases → D1 → `myprofile-questio
 `SELECT id, body, datetime(created_at,'unixepoch','+9 hours') AS 日時 FROM questions ORDER BY id DESC;`
 
 ## いたずら対策
-同じ通信元から10分に3通まで／全体で10分に30通まで／300文字まで／URL不可／よそのサイトからの送信不可／ロボット用の見えない欄
+Cloudflare Turnstile のロボット確認（Workerの秘密変数 TURNSTILE_SECRET、ページの TURNSTILE_SITEKEY）／同じ通信元から10分に3通まで／全体で10分に30通まで／300文字まで（Worker側でもチェック、4KB超の送信も不可）／URL不可／よそのサイトからの送信不可／ロボット用の見えない欄
 （IPそのものは保存せず、日ごとに変わる目印だけ保存）
 
 ## 質問をClaudeで管理する流れ
