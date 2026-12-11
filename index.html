@@ -17,7 +17,7 @@
    IDEA: ガラケー時代のプロフィール帳を、黒い革表紙のゴス手帳として作り直す
    PICTURE: 満月の前を飛ぶドット絵のコウモリ、下に墓地のシルエットとろうそく
    COLOUR and TYPE: 黒・白・灰の三色だけ。DotGothic16（ドット文字）＋ Pixelify Sans
-   LAYOUT: 上に名前と絵の扉ページ、その下に「何する人？」、質問リスト、絡み方、質問フォーム。#cosplay #illust で置き場ページ */
+   LAYOUT: 上に名前と絵の扉ページ、その下に「何する人？」、質問リスト、絡み方。#cosplay #illust で置き場ページ */
 :root{color-scheme:dark;--bg:#0b0b0c;--ink:#ecebe6;--mid:#8a8986;--line:#2c2c2e;--card:#141415}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "DotGothic16","Pixelify Sans",system-ui,sans-serif;overflow-x:clip;
@@ -46,7 +46,6 @@ h2::before{content:"";width:14px;height:14px;background:var(--ink);transform:rot
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--ink);text-decoration:none;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .btn:hover,.btn:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);outline:none}
 .btn.solid{background:var(--ink);color:var(--bg)}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--ink)}
 .art{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none}
 .art svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;shape-rendering:crispEdges}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0c 0%,#0b0b0cd0 28%,#0b0b0c00 58%),linear-gradient(0deg,#0b0b0c 0,#0b0b0c00 10%)}
@@ -77,18 +76,6 @@ dl.book{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
 .rules li{display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:start;gap:8px;padding:12px 14px;background:var(--card);border-left:4px solid var(--ink)}
 .ok{font-family:"Pixelify Sans",sans-serif;font-size:18px}
 
-/* 質問フォーム */
-.qform{background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 #2a2a2c;padding:18px;position:relative}
-.qform::before,.qform::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink);top:-5px;left:-5px}
-.qform::after{left:auto;right:-5px}
-.qform label{display:block;margin-bottom:8px}
-.qform textarea{width:100%;min-height:130px;resize:vertical;font:16px/1.7 inherit;font-family:inherit;color:var(--ink);background:#000;border:2px solid #4a4a4d;padding:12px}
-.qform textarea:focus-visible{outline:none;border-color:var(--ink)}
-.qrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
-.count{font-size:13px;color:var(--mid);font-variant-numeric:tabular-nums}
-.count.over{color:#ff8f8f}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.status{min-height:1.7em;margin:12px 0 0;font-size:15px}
 
 /* 置き場ページ */
 .view[hidden]{display:none}
@@ -141,7 +128,6 @@ footer{padding:40px 0 56px;text-align:center;color:var(--mid);font-size:13px;bor
     <p class="one">下手の横好き屋さん。<br>お絵描き・コスプレ・ゲームを、好きなだけやってます。</p>
     <div class="btns">
       <a class="btn solid" href="https://x.com/teraco__" rel="noopener">X をフォロー</a>
-      <a class="btn" href="#ask-form">質問を送る</a>
     </div>
   </div>
   <div class="art" aria-label="満月の前を飛ぶドット絵のコウモリ">
@@ -172,19 +158,6 @@ footer{padding:40px 0 56px;text-align:center;color:var(--mid);font-size:13px;bor
   </div>
 </section>
 
-<section class="band" id="ask-form">
-  <h2>質問を送る</h2>
-  <form class="qform" id="qform" novalidate>
-    <label for="qbody">名前なしで届くよ。読めるのはてらこだけ。</label>
-    <textarea id="qbody" name="body" maxlength="300" placeholder="なんでもどうぞ（300文字まで・URLは送れません）" required></textarea>
-    <div class="hp" aria-hidden="true"><label for="qweb">このらんは空のままにしてね</label><input id="qweb" name="website" tabindex="-1" autocomplete="off"></div>
-    <div class="qrow">
-      <span class="count" id="qcount">0 / 300</span>
-      <button class="btn solid" id="qsend" type="submit">そっと送る</button>
-    </div>
-    <p class="status" id="qstatus" role="status" aria-live="polite"></p>
-  </form>
-</section>
 </main>
 
 <main class="view" id="v-cosplay" hidden>
@@ -220,7 +193,6 @@ footer{padding:40px 0 56px;text-align:center;color:var(--mid);font-size:13px;bor
 </div>
 <footer><div class="wrap"><span class="cross">✝</span>フォローありがとう。気軽に話しかけてね。</div></footer>
 
-<script src="config.js"></script>
 <script>
 {
 /* ドット絵：1文字=1ドット。 .=透明 #=指定色 +=灰 */
@@ -350,43 +322,6 @@ const rules=[
 ];
 document.getElementById('ruleList').innerHTML=rules.map(([m,t])=>`<li><span class="ok">${m}</span><span>${t}</span></li>`).join('');
 
-/* 質問フォーム（送り先は config.js の Supabase） */
-const cfg=window.TERACO_CONFIG||{};
-const ready=cfg.supabaseUrl&&cfg.supabaseKey&&!/xxxx/.test(cfg.supabaseUrl);
-const form=document.getElementById('qform'),ta=document.getElementById('qbody'),hp=document.getElementById('qweb'),
-      sendBtn=document.getElementById('qsend'),status=document.getElementById('qstatus'),count=document.getElementById('qcount');
-const MAX=300,WAIT=60*1000,KEY='teraco-q-last';
-const say=t=>{status.textContent=t};
-const lastSent=()=>{try{return +localStorage.getItem(KEY)||0}catch(e){return 0}};
-const upd=()=>{const n=[...ta.value].length;count.textContent=`${n} / ${MAX}`;count.classList.toggle('over',n>MAX)};
-ta.addEventListener('input',upd);upd();
-if(!ready){sendBtn.disabled=true;ta.disabled=true;say('ただいま準備中…もうすぐ送れるようになるよ。')}
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!ready)return;
-  const body=ta.value.trim();
-  if(hp.value){say('送れたよ。ありがとう！');form.reset();upd();return}
-  if(!body){say('質問を書いてから送ってね。');ta.focus();return}
-  if([...body].length>MAX){say(`${MAX}文字までだよ。`);return}
-  if(/(https?:\/\/|www\.)/i.test(body)){say('URLは送れないよ。ごめんね。');return}
-  const wait=WAIT-(Date.now()-lastSent());
-  if(wait>0){say(`続けて送るときは、あと${Math.ceil(wait/1000)}秒待ってね。`);return}
-  sendBtn.disabled=true;say('送信中…');
-  try{
-    const r=await fetch(cfg.supabaseUrl.replace(/\/$/,'')+'/rest/v1/questions',{
-      method:'POST',
-      headers:{'apikey':cfg.supabaseKey,'Content-Type':'application/json','Prefer':'return=minimal'},
-      body:JSON.stringify({body})
-    });
-    if(r.ok){
-      try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}
-      form.reset();upd();say('届いたよ。ありがとう！');
-    }else if(r.status===400||r.status===403){
-      say('送りすぎかも。少し時間をおいてからもう一度ためしてね。');
-    }else{say('うまく送れなかった…時間をおいてもう一度ためしてね。')}
-  }catch(err){say('通信できなかった…電波のいいところでもう一度ためしてね。')}
-  finally{sendBtn.disabled=false}
-});
 }
 </script>
 </body>
