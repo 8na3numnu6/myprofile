@@ -105,7 +105,7 @@ async function copyToInbox(env, id, body, now) {
     const r = await fetch(`${api}/repos/${env.INBOX_REPO}/issues`, {
       method: "POST",
       headers: {
-        authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        authorization: `Bearer ${String(env.GITHUB_TOKEN).trim().replace(/^bearer\s+/i, "")}`,
         accept: "application/vnd.github+json",
         "x-github-api-version": "2022-11-28",
         "content-type": "application/json",
