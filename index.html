@@ -36,6 +36,7 @@ h2::before{content:"";width:14px;height:14px;background:var(--ink);transform:rot
 /* アクセスカウンター */
 .kiriban{margin:0 0 16px;font-size:14px;color:var(--mid);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .kiriban[hidden]{display:none}
+.fumi{flex-basis:100%;font-size:13px;color:var(--ink);letter-spacing:.04em}
 .odo{display:inline-flex;gap:2px}
 .odo b{display:inline-grid;place-items:center;width:1.35em;height:1.7em;font:400 18px/1 "Pixelify Sans",monospace;color:var(--ink);background:#000;border:1px solid #4a4a4d;box-shadow:inset 0 -6px 0 #ffffff0a}
 .odo b:last-child{border-color:var(--ink)}
@@ -153,7 +154,7 @@ footer{padding:40px 0 56px;text-align:center;color:var(--mid);font-size:13px;bor
 
 <header class="hero">
   <div>
-    <p class="kiriban" id="kiriban" aria-live="polite">あなたは <span class="odo" id="odo" aria-label="読み込み中"></span> 番目のお客様です</p>
+    <p class="kiriban" id="kiriban" aria-live="polite">あなたは <span class="odo" id="odo" aria-label="読み込み中"></span> 番目のお客様です<span class="fumi">キリ番踏み逃げ禁止！</span></p>
     <span class="av"><img src="icon.jpg" alt="てらこのアイコン（ピンク髪でメガネの女の子のイラスト）" width="128" height="128"></span>
     <small class="credit">art by a friend</small>
     <h1 class="hn">teraco</h1>
