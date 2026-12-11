@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>てらこのプロフィール</title>
+<meta name="description" content="下手の横好き屋さん、てらこ（@teraco__）の自己紹介ページ。お絵描き・コスプレ・ゲーム。">
+<meta property="og:title" content="てらこのプロフィール">
+<meta property="og:description" content="下手の横好き屋さん。お絵描き・コスプレ・ゲームを、好きなだけやってます。">
+<meta property="og:image" content="icon.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 夜の手紙。静かで少し不穏、でも話しかけやすい
+   IDEA: ガラケー時代のプロフィール帳を、黒い革表紙のゴス手帳として作り直す
+   PICTURE: 満月の前を飛ぶドット絵のコウモリ、下に墓地のシルエットとろうそく
+   COLOUR and TYPE: 黒・白・灰の三色だけ。DotGothic16（ドット文字）＋ Pixelify Sans
+   LAYOUT: 上に名前と絵の扉ページ、その下に「何する人？」、質問リスト、絡み方、質問フォーム。#cosplay #illust で置き場ページ */
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#ecebe6;--mid:#8a8986;--line:#2c2c2e;--card:#141415}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "DotGothic16","Pixelify Sans",system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(#ffffff0d 1px,transparent 1px);background-size:6px 6px}
+a{color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0;border-top:2px dashed var(--line)}
+h1,h2{font-weight:400;line-height:1.1;margin:0}
+h2{font-size:28px;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+h2::before{content:"";width:14px;height:14px;background:var(--ink);transform:rotate(45deg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.note{font-size:13px;color:var(--mid);margin:0}
+
+/* 扉 */
+.hero{position:relative;padding:clamp(40px,7vw,88px) 0;min-height:440px}
+.hero>div:first-child{position:relative;z-index:1;max-width:440px}
+.av{position:relative;display:inline-block;margin-bottom:18px;border:2px solid var(--ink);box-shadow:5px 5px 0 #2a2a2c;background:#000;line-height:0}
+.av img{width:clamp(96px,14vw,128px);height:auto;aspect-ratio:1/1;display:block}
+.av::before,.av::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink);top:-5px;left:-5px}
+.av::after{top:auto;left:auto;right:-5px;bottom:-5px}
+@media(max-width:600px){.av{display:block;width:max-content;margin-inline:auto}.hero>div:first-child{text-align:center}.btns{justify-content:center}}
+.credit{display:block;margin:-6px 0 14px;font-family:"Pixelify Sans",sans-serif;font-size:13px;color:var(--mid)}
+.hn{font-family:"Pixelify Sans","DotGothic16",sans-serif;font-size:clamp(48px,9vw,84px);letter-spacing:.02em;line-height:1}
+.yomi{color:var(--mid);margin:6px 0 18px;font-size:14px}
+.one{font-size:clamp(20px,3vw,26px);line-height:1.5;margin:0 0 20px;text-wrap:balance}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--ink);text-decoration:none;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover,.btn:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);outline:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--ink)}
+.art{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none}
+.art svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;shape-rendering:crispEdges}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0c 0%,#0b0b0cd0 28%,#0b0b0c00 58%),linear-gradient(0deg,#0b0b0c 0,#0b0b0c00 10%)}
+.bat{animation:fly 3.2s steps(4) infinite alternate}
+@keyframes fly{from{transform:translateY(0)}to{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.bat{animation:none}}
+
+/* 何する人 */
+.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);padding:18px}
+.card b{display:block;font-weight:400;font-size:20px;margin-bottom:6px}
+.card p{margin:0;color:#c9c8c3;font-size:15px}
+.ico{width:32px;height:32px;margin-bottom:10px;image-rendering:pixelated}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ct b{margin:0!important}
+.more{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:2px solid var(--ink);text-decoration:none;font-size:14px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.more:hover,.more:focus-visible{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);background:var(--ink);color:var(--bg);outline:none}
+
+/* プロフィール帳 */
+dl.book{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px dotted #3a3a3c}
+.row dt{color:var(--mid);font-size:14px}
+.row dt::before{content:"† ";color:#55555a}
+.row dd{margin:0}
+
+/* 絡み方 */
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:start;gap:8px;padding:12px 14px;background:var(--card);border-left:4px solid var(--ink)}
+.ok{font-family:"Pixelify Sans",sans-serif;font-size:18px}
+
+/* 質問フォーム */
+.qform{background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 #2a2a2c;padding:18px;position:relative}
+.qform::before,.qform::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink);top:-5px;left:-5px}
+.qform::after{left:auto;right:-5px}
+.qform label{display:block;margin-bottom:8px}
+.qform textarea{width:100%;min-height:130px;resize:vertical;font:16px/1.7 inherit;font-family:inherit;color:var(--ink);background:#000;border:2px solid #4a4a4d;padding:12px}
+.qform textarea:focus-visible{outline:none;border-color:var(--ink)}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.count{font-size:13px;color:var(--mid);font-variant-numeric:tabular-nums}
+.count.over{color:#ff8f8f}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{min-height:1.7em;margin:12px 0 0;font-size:15px}
+
+/* 置き場ページ */
+.view[hidden]{display:none}
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:end;padding:clamp(24px,4vw,48px) 0 28px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mid);text-decoration:none;font-size:14px;margin-bottom:10px}
+.back:hover,.back:focus-visible{color:var(--ink)}
+.gt{font-size:clamp(34px,6vw,52px)}
+.gsub{color:#c9c8c3;margin:10px 0 0}
+.gpic{aspect-ratio:1/1;border:2px solid var(--ink);background:#000;box-shadow:6px 6px 0 #2a2a2c}
+.gpic svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:20px;padding-bottom:20px}
+.frame{position:relative;display:block;width:100%;text-align:start;font:inherit;color:inherit;background:var(--card);border:2px solid var(--ink);padding:10px 10px 12px;box-shadow:6px 6px 0 #2a2a2c;cursor:pointer}
+.frame::before,.frame::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink);top:-5px;left:-5px}
+.frame::after{left:auto;right:-5px}
+.frame:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+.frame.empty{cursor:default;border-style:dashed;border-color:#4a4a4d;box-shadow:none}
+.frame.empty::before,.frame.empty::after{background:#4a4a4d}
+.ph{display:grid;place-items:center;background:#000;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:4px 4px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:36%;opacity:.55;shape-rendering:crispEdges}
+.cap{display:block;margin-top:8px;font-size:15px}
+.cap small{display:block;color:var(--mid);font-size:13px}
+.lb{position:fixed;inset:0;z-index:9;background:#000000ee;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:12px max(3vw,12px) 18px;gap:10px}
+.lb[hidden]{display:none}
+.lb .bar{display:flex;justify-content:space-between;gap:8px}
+.lb button{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);min-width:44px;min-height:44px;padding:4px 12px;cursor:pointer}
+.lb button:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.lb figure{margin:0;display:grid;place-items:center;min-height:0}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border:2px solid var(--ink);background:#000}
+.lb figcaption{text-align:center;color:#c9c8c3}
+@media(max-width:600px){.ghead{grid-template-columns:minmax(0,1fr) 96px;gap:14px}}
+
+footer{padding:40px 0 56px;text-align:center;color:var(--mid);font-size:13px;border-top:2px dashed var(--line)}
+.cross{font-family:"Pixelify Sans",sans-serif;font-size:22px;color:var(--ink);display:block;margin-bottom:6px}
+
+@media(max-width:720px){dl.book{grid-template-columns:minmax(0,1fr)}.does{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{padding-top:220px;min-height:0}.hero>div:first-child{max-width:none}.art{bottom:auto;height:300px}.art::after{background:linear-gradient(0deg,#0b0b0c 0,#0b0b0c00 40%)}.row{grid-template-columns:7em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="view" id="v-home">
+
+<header class="hero">
+  <div>
+    <span class="av"><img src="icon.jpg" alt="てらこのアイコン（ピンク髪でメガネの女の子のイラスト）" width="128" height="128"></span>
+    <small class="credit">art by a friend</small>
+    <h1 class="hn">teraco</h1>
+    <p class="yomi">てらこ ／ @teraco__</p>
+    <p class="one">下手の横好き屋さん。<br>お絵描き・コスプレ・ゲームを、好きなだけやってます。</p>
+    <div class="btns">
+      <a class="btn solid" href="https://x.com/teraco__" rel="noopener">X をフォロー</a>
+      <a class="btn" href="#ask-form">質問を送る</a>
+    </div>
+  </div>
+  <div class="art" aria-label="満月の前を飛ぶドット絵のコウモリ">
+    <svg id="scene" viewBox="0 0 160 64" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+  </div>
+</header>
+
+<section class="band" id="does">
+  <h2>なにをする人？</h2>
+  <div class="does" id="doesList"></div>
+</section>
+
+<section class="band" id="book">
+  <h2>プロフィール帳</h2>
+  <dl class="book" id="bookList"></dl>
+</section>
+
+<section class="band" id="rules">
+  <h2>絡み方について</h2>
+  <ul class="rules" id="ruleList"></ul>
+</section>
+
+<section class="band" id="ask">
+  <h2>最近の質問</h2>
+  <div class="row" style="grid-template-columns:minmax(0,1fr);border:0">
+    <dt style="font-size:16px;color:var(--ink)">Q. 最近びっくりしたことは？</dt>
+    <dd style="color:#c9c8c3">A. 遊び尽くしたMMORPGがサービス終了してから、まだたった10年しか経ってないこと。</dd>
+  </div>
+</section>
+
+<section class="band" id="ask-form">
+  <h2>質問を送る</h2>
+  <form class="qform" id="qform" novalidate>
+    <label for="qbody">名前なしで届くよ。読めるのはてらこだけ。</label>
+    <textarea id="qbody" name="body" maxlength="300" placeholder="なんでもどうぞ（300文字まで・URLは送れません）" required></textarea>
+    <div class="hp" aria-hidden="true"><label for="qweb">このらんは空のままにしてね</label><input id="qweb" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="qrow">
+      <span class="count" id="qcount">0 / 300</span>
+      <button class="btn solid" id="qsend" type="submit">そっと送る</button>
+    </div>
+    <p class="status" id="qstatus" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<main class="view" id="v-cosplay" hidden>
+  <header class="ghead">
+    <div>
+      <a class="back" href="#home">← プロフィールにもどる</a>
+      <h1 class="gt">コスプレ写真置き場</h1>
+      <p class="gsub">「可愛い！」と思った子になってみた記録。<br><span style="color:var(--mid);font-size:14px">▸ タップで拡大</span></p>
+    </div>
+    <div class="gpic"><svg id="picCos" viewBox="0 0 24 24" aria-hidden="true"></svg></div>
+  </header>
+  <div class="grid" id="gridCos"></div>
+</main>
+
+<main class="view" id="v-illust" hidden>
+  <header class="ghead">
+    <div>
+      <a class="back" href="#home">← プロフィールにもどる</a>
+      <h1 class="gt">イラスト置き場</h1>
+      <p class="gsub">女の子の絵を中心に、描いたものを並べてるよ。</p>
+    </div>
+    <div class="gpic"><svg id="picIll" viewBox="0 0 24 24" aria-hidden="true"></svg></div>
+  </header>
+  <div class="grid" id="gridIll"></div>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="作品を大きく見る">
+  <div class="bar"><span><button id="lbPrev" aria-label="前へ">◀</button> <button id="lbNext" aria-label="次へ">▶</button></span><button id="lbClose">とじる ✕</button></div>
+  <figure><img id="lbImg" alt=""></figure>
+  <figcaption id="lbCap"></figcaption>
+</div>
+
+</div>
+<footer><div class="wrap"><span class="cross">✝</span>フォローありがとう。気軽に話しかけてね。</div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+/* ドット絵：1文字=1ドット。 .=透明 #=指定色 +=灰 */
+const bat=[
+"#..........#",
+"##........##",
+"###.#..#.###",
+"############",
+"#####++#####",
+".####++####.",
+"..#..##..#..",
+"......#....."
+];
+const candle=["..#..",".###.","..#..","#####","#####","#####","#####","#####","#####","#####","+++++"];
+const px=(map,ox,oy,s,col)=>map.map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s}" height="${s}" fill="${c==='#'?col:'#6b6b6e'}"/>`).join('')).join('');
+let moon='';
+for(let y=0;y<64;y++)for(let x=92;x<160;x++){
+  const d=Math.hypot(x-130,y-22);
+  if(d<15){const shade=(x+y)%2===0&&d>12.5?'#9c9c9a':'#e8e7e2';moon+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${shade}"/>`}
+}
+const crater=[[125,18,2],[134,26,3],[128,29,1],[136,16,1]].map(([x,y,r])=>`<rect x="${x}" y="${y}" width="${r+1}" height="${r+1}" fill="#bdbcb7"/>`).join('');
+let stars='';[[6,8],[14,20],[22,6],[40,14],[52,30],[64,6],[78,22],[90,10],[104,36],[148,44],[102,4],[150,8],[110,30],[34,34],[84,40]].forEach(([x,y])=>stars+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#cfcfcf"/>`);
+let ground=`<rect x="0" y="52" width="160" height="12" fill="#161617"/>`;
+for(let x=0;x<160;x+=4){ground+=`<rect x="${x}" y="46" width="1" height="6" fill="#3a3a3c"/><rect x="${x}" y="45" width="1" height="1" fill="#55555a"/>`}
+ground+=`<rect x="0" y="48" width="160" height="1" fill="#3a3a3c"/>`;
+const grave=(x,h)=>`<rect x="${x}" y="${52-h}" width="7" height="${h}" fill="#2a2a2c"/><rect x="${x+1}" y="${51-h}" width="5" height="1" fill="#2a2a2c"/><rect x="${x+3}" y="${54-h}" width="1" height="4" fill="#0b0b0c"/><rect x="${x+2}" y="${55-h}" width="3" height="1" fill="#0b0b0c"/>`;
+ground+=grave(30,8)+grave(74,9)+grave(98,9)+grave(136,7)+grave(146,10);
+document.getElementById('scene').innerHTML=`${stars}${moon}${crater}${ground}`+
+ `<g class="bat">${px(bat,118,24,1,'#0b0b0c')}</g>`+
+ `<g class="bat" style="animation-delay:-1.4s">${px(bat,104,12,1,'#5d5d60')}</g>`+
+ `<g class="bat" style="animation-delay:-.7s">${px(bat,84,26,1,'#3a3a3c')}</g>`+
+ px(candle,118,49,1,'#e8e7e2')+`<rect x="120" y="47" width="1" height="2" fill="#ffffff"/>`;
+
+/* 何する人 */
+const icons={
+ pen:["......##",".....###","....###.","...###..","..###...",".###....","##......","#......."],
+ star:["...##...","...##...","########",".######.","..####..",".##..##.","##....##","........"],
+ heart:[".##..##.","########","########","########",".######.","..####..","...##...","........"]
+};
+const ico=n=>`<svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges">${px(icons[n],0,0,1,'#ecebe6')}</svg>`;
+const does=[
+ ["pen","お絵描き","女の子の絵をよく描いてるよ。","illust","イラスト ▸"],
+ ["star","コスプレ","「可愛い！」と思ったら、なんでもやる派。","cosplay","写真 ▸"],
+ ["heart","ゲーム","なんでも遊ぶ雑食ゲーマー。LoLを上手くなりたいと思ってる。"]
+];
+document.getElementById('doesList').innerHTML=does.map(([i,t,d,h,l])=>`<div class="card">${ico(i)}<div class="ct"><b>${t}</b>${h?`<a class="more" href="#${h}">${l}</a>`:''}</div><p>${d}</p></div>`).join('');
+
+/* ── 置き場の作品リスト
+   写真・絵を足すときはここに { src:"ファイル名", t:"タイトル", n:"ひとこと" } を追加 ── */
+const cosWorks=[
+ {src:"photos/marine-1.jpg",t:"宝鐘マリン",n:"hololive"},
+ {src:"photos/marine-2.jpg",t:"宝鐘マリン",n:"hololive"},
+ {src:"photos/marine-3.jpg",t:"宝鐘マリン",n:"hololive"},
+ {src:"photos/teto-1.jpg",t:"重音テト",n:"Halloween"},
+ {src:"photos/teto-2.jpg",t:"重音テト",n:"Halloween"},
+ {src:"photos/takion-1.jpg",t:"アグネスタキオン",n:"ウマ娘"},
+ {src:"photos/takion-2.jpg",t:"アグネスタキオン",n:"ウマ娘"}
+];
+const illWorks=[];
+
+const camera=["....#####.......","...#+++++#......","################","#++++++++++++#+#","#+++######+++++#","#++##....##++++#","#++#..##..#++++#","#++#.#..#.#++++#","#++#..##..#++++#","#++##....##++++#","#+++######+++++#","################"];
+const quill=["..............##",".............###","............###.","...........###..","..........###...",".........###....","........###.....",".......###......","......#+#.......",".....#+#........","....##..........","....#...........","..######........",".#++++++#.......",".#++++++#.......",".########......."];
+const sky=`<rect width="24" height="24" fill="#000"/>`+[[2,3],[20,2],[3,19],[21,17],[12,1]].map(([x,y])=>`<rect x="${x}" y="${y}" width="1" height="1" fill="#cfcfcf"/>`).join('');
+document.getElementById('picCos').innerHTML=sky+px(camera,4,6,1,'#ecebe6');
+document.getElementById('picIll').innerHTML=sky+px(quill,4,4,1,'#ecebe6');
+
+const gallery=(id,list,ratio,icon,vb)=>{
+  const el=document.getElementById(id);
+  if(!list.length){
+    el.innerHTML=Array.from({length:6},()=>`<div class="frame empty"><div class="ph" style="aspect-ratio:${ratio}"><svg viewBox="0 0 ${vb} ${vb}">${px(icon,0,(vb-icon.length)/2|0,1,'#8a8986')}</svg></div><span class="cap">準備中…<small>そのうち並ぶよ</small></span></div>`).join('');
+    return;
+  }
+  el.innerHTML=list.map((w,i)=>`<button class="frame" data-i="${i}"><div class="ph" style="aspect-ratio:${ratio}"><img src="${w.src}" alt="${w.t||''}" loading="lazy"></div><span class="cap">${w.t||''}${w.n?`<small>${w.n}</small>`:''}</span></button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('.frame');if(b&&b.dataset.i)openLb(list,+b.dataset.i)});
+};
+gallery('gridCos',cosWorks,'3/4',camera,16);
+gallery('gridIll',illWorks,'1/1',quill,16);
+
+/* 大きく見る */
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+let cur=[],ci=0,lastFocus=null;
+const show=()=>{const w=cur[ci];lbImg.src=w.src;lbImg.alt=w.t||'';lbCap.textContent=[w.t,w.n].filter(Boolean).join(' — ')};
+function openLb(list,i){cur=list;ci=i;lastFocus=document.activeElement;show();lb.hidden=false;document.getElementById('lbClose').focus()}
+const closeLb=()=>{lb.hidden=true;lastFocus&&lastFocus.focus()};
+const step=d=>{ci=(ci+d+cur.length)%cur.length;show()};
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.getElementById('lbPrev').addEventListener('click',()=>step(-1));
+document.getElementById('lbNext').addEventListener('click',()=>step(1));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+/* ページの切り替え（#cosplay / #illust） */
+const views={cosplay:'v-cosplay',illust:'v-illust'};
+const route=()=>{
+  const h=location.hash.slice(1),v=views[h]||'v-home';
+  for(const id of ['v-home','v-cosplay','v-illust'])document.getElementById(id).hidden=id!==v;
+  if(!lb.hidden)lb.hidden=true;
+  if(views[h]||h==='home')scrollTo(0,0);
+};
+addEventListener('hashchange',route);
+route();
+
+/* プロフィール帳 */
+const book=[
+ ["HN","てらこ（teraco）"],
+ ["誕生日","9月1日"],
+ ["星座","乙女座"],
+ ["血液型","O型"],
+ ["MBTI","INFJ か INFP"],
+ ["前世","その日暮らしたぬき"],
+ ["今世","やっぱりたぬき"],
+ ["性格","ぼんやりさん"],
+ ["口ぐせ","「難儀だなぁ」"],
+ ["似てると言われるもの","たぬき"],
+ ["好きな音楽","割と雑食。残響からボカロ、ハイパーフリップなどなど"],
+ ["愛用の香水","bdk perfume／ハンガリーの花束"],
+ ["世界平和に必要なのは","どんぐり"],
+ ["ほかの場所","ひみつ"]
+];
+document.getElementById('bookList').innerHTML=book.map(([k,v])=>`<div class="row"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+/* 絡み方 */
+const rules=[
+ ["◎","リプ：じゃんじゃんください"],
+ ["△","DM：気が向いたら返します"],
+ ["?","フォロバ：きまぐれ"]
+];
+document.getElementById('ruleList').innerHTML=rules.map(([m,t])=>`<li><span class="ok">${m}</span><span>${t}</span></li>`).join('');
+
+/* 質問フォーム（送り先は config.js の Supabase） */
+const cfg=window.TERACO_CONFIG||{};
+const ready=cfg.supabaseUrl&&cfg.supabaseKey&&!/xxxx/.test(cfg.supabaseUrl);
+const form=document.getElementById('qform'),ta=document.getElementById('qbody'),hp=document.getElementById('qweb'),
+      sendBtn=document.getElementById('qsend'),status=document.getElementById('qstatus'),count=document.getElementById('qcount');
+const MAX=300,WAIT=60*1000,KEY='teraco-q-last';
+const say=t=>{status.textContent=t};
+const lastSent=()=>{try{return +localStorage.getItem(KEY)||0}catch(e){return 0}};
+const upd=()=>{const n=[...ta.value].length;count.textContent=`${n} / ${MAX}`;count.classList.toggle('over',n>MAX)};
+ta.addEventListener('input',upd);upd();
+if(!ready){sendBtn.disabled=true;ta.disabled=true;say('ただいま準備中…もうすぐ送れるようになるよ。')}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!ready)return;
+  const body=ta.value.trim();
+  if(hp.value){say('送れたよ。ありがとう！');form.reset();upd();return}
+  if(!body){say('質問を書いてから送ってね。');ta.focus();return}
+  if([...body].length>MAX){say(`${MAX}文字までだよ。`);return}
+  if(/(https?:\/\/|www\.)/i.test(body)){say('URLは送れないよ。ごめんね。');return}
+  const wait=WAIT-(Date.now()-lastSent());
+  if(wait>0){say(`続けて送るときは、あと${Math.ceil(wait/1000)}秒待ってね。`);return}
+  sendBtn.disabled=true;say('送信中…');
+  try{
+    const r=await fetch(cfg.supabaseUrl.replace(/\/$/,'')+'/rest/v1/questions',{
+      method:'POST',
+      headers:{'apikey':cfg.supabaseKey,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({body})
+    });
+    if(r.ok){
+      try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}
+      form.reset();upd();say('届いたよ。ありがとう！');
+    }else if(r.status===400||r.status===403){
+      say('送りすぎかも。少し時間をおいてからもう一度ためしてね。');
+    }else{say('うまく送れなかった…時間をおいてもう一度ためしてね。')}
+  }catch(err){say('通信できなかった…電波のいいところでもう一度ためしてね。')}
+  finally{sendBtn.disabled=false}
+});
+}
+</script>
+</body>
+</html>
