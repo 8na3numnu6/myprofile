@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>……</title>
+<link rel="icon" href="icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 隠しページ：トップページの白を赤に塗り替えた版。中身は未定なので、コウモリと月と一言だけ */
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#e0313b;--mid:#8a3a40}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "DotGothic16","Pixelify Sans",system-ui,sans-serif;overflow:hidden;
+  background-image:radial-gradient(#ff2a3a12 1px,transparent 1px);background-size:6px 6px}
+.art{position:fixed;inset:0;pointer-events:none}
+.art svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;shape-rendering:crispEdges}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0b0b0c00 30%,#0b0b0cc0 100%)}
+.bat{animation:fly 3.2s steps(4) infinite alternate}
+@keyframes fly{from{transform:translateY(0)}to{transform:translateY(3px)}}
+main{position:relative;z-index:1;height:100%;display:grid;place-items:end center;padding:0 16px max(14vh,72px)}
+@media(orientation:portrait){.art svg{top:8vh}main{place-items:start center;padding-top:calc(8vh + 78vw)}}
+h1{margin:0;font-weight:400;font-size:clamp(34px,7vw,64px);letter-spacing:.08em;text-shadow:0 0 18px #e0313b55;
+  opacity:0;animation:appear 2.4s ease-out .6s forwards}
+@keyframes appear{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bat{animation:none}h1{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="art" aria-hidden="true">
+  <svg id="scene" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"></svg>
+</div>
+<main><h1>見たわね……？</h1></main>
+<script>
+{
+/* ドット絵：1文字=1ドット。 .=透明 #=指定色 +=暗い赤 */
+const bat=["#..........#","##........##","###.#..#.###","############","#####++#####",".####++####.","..#..##..#..","......#....."];
+const px=(map,ox,oy,s,col)=>map.map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s}" height="${s}" fill="${c==='#'?col:'#5a1a1f'}"/>`).join('')).join('');
+/* 赤い満月 */
+let moon='';
+for(let y=0;y<90;y++)for(let x=50;x<110;x++){
+  const d=Math.hypot(x-80,y-36);
+  if(d<20){const shade=(x+y)%2===0&&d>17?'#8f1c24':'#e0313b';moon+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${shade}"/>`}
+}
+const crater=[[73,30,3],[86,40,4],[77,44,1],[88,27,2],[70,40,1]].map(([x,y,r])=>`<rect x="${x}" y="${y}" width="${r+1}" height="${r+1}" fill="#b5252e"/>`).join('');
+let stars='';[[6,8],[14,26],[22,6],[34,40],[40,14],[52,62],[64,6],[118,10],[128,30],[140,8],[150,52],[104,66],[24,70],[146,76],[10,52],[132,64]].forEach(([x,y])=>stars+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#e0313b"/>`);
+/* 縦長の画面では絵を上に寄せて、月とコウモリが全部入るようにする */
+const sc=document.getElementById('scene');
+const fit=()=>{const tall=innerHeight>innerWidth;sc.setAttribute('viewBox',tall?'30 0 100 90':'0 0 160 90');sc.setAttribute('preserveAspectRatio',tall?'xMidYMin meet':'xMidYMid slice')};
+fit();addEventListener('resize',fit);
+sc.innerHTML=`${stars}${moon}${crater}`+
+ `<g class="bat">${px(bat,74,36,1,'#0b0b0c')}</g>`+
+ `<g class="bat" style="animation-delay:-1.4s">${px(bat,104,20,1,'#7a2229')}</g>`+
+ `<g class="bat" style="animation-delay:-.7s">${px(bat,44,28,1,'#4a1a1e')}</g>`+
+ `<g class="bat" style="animation-delay:-2.1s">${px(bat,58,12,1,'#5e1d23')}</g>`;
+}
+</script>
+</body>
+</html>

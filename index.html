@@ -58,6 +58,9 @@ h2::before{content:"";width:14px;height:14px;background:var(--ink);transform:rot
 .art{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none}
 .art svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;shape-rendering:crispEdges}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0c 0%,#0b0b0cd0 28%,#0b0b0c00 58%),linear-gradient(0deg,#0b0b0c 0,#0b0b0c00 10%)}
+.hide-in{z-index:2}
+.hide-in::after{content:none}
+.hide-in a{pointer-events:auto;cursor:pointer}
 .bat{animation:fly 3.2s steps(4) infinite alternate}
 @keyframes fly{from{transform:translateY(0)}to{transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){.bat{animation:none}}
@@ -167,6 +170,10 @@ footer{padding:40px 0 56px;text-align:center;color:var(--mid);font-size:13px;bor
   </div>
   <div class="art" aria-label="満月の前を飛ぶドット絵のコウモリ">
     <svg id="scene" viewBox="0 0 160 64" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+  </div>
+  <!-- 隠しリンク：絵と同じ位置・大きさの透明な層。画面で見える一番左のお墓（x=98）の十字だけ押せる -->
+  <div class="art hide-in">
+    <svg viewBox="0 0 160 64" preserveAspectRatio="xMaxYMax slice"><a href="mitawane" aria-label="？" tabindex="-1"><rect x="98" y="45" width="7" height="7" fill="transparent"/></a></svg>
   </div>
 </header>
 
