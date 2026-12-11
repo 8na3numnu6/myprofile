@@ -1,6 +1,14 @@
-// Cloudflare に「このフォルダをそのまま公開してね」と伝える設定（ビルドなし）
+// Cloudflare の設定：ページ・画像はそのまま公開し、/api/question だけ worker.js が受け取る
 {
   "name": "myprofile",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "myprofile-questions",
+      "database_id": "REPLACE_WITH_DATABASE_ID"
+    }
+  ]
 }
