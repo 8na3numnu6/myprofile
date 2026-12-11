@@ -35,6 +35,11 @@ async function ensureTable(db) {
     db.prepare(`CREATE INDEX IF NOT EXISTS questions_created ON questions (created_at)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS questions_sender ON questions (sender, created_at)`),
   ]);
+  try {
+    await db.prepare(`ALTER TABLE questions ADD COLUMN inbox TEXT`).run();
+  } catch {
+    /* もう列がある */
+  }
   tableReady = true;
 }
 
@@ -85,6 +90,8 @@ async function handleQuestion(request, env, ctx) {
   // 非公開の受付箱（GitHub の Issue）にもコピーを入れる。失敗しても質問は D1 に残っている
   if (env.GITHUB_TOKEN && env.INBOX_REPO) {
     ctx.waitUntil(copyToInbox(env, res.meta && res.meta.last_row_id, body, now));
+  } else {
+    ctx.waitUntil(markInbox(env, res.meta && res.meta.last_row_id, "skipped: GITHUB_TOKEN or INBOX_REPO missing"));
   }
 
   return json(200, { ok: true });
@@ -109,9 +116,26 @@ async function copyToInbox(env, id, body, now) {
         body: `${body}\n\n---\n届いた日時: ${when}\nD1 id: ${id ?? "?"}`,
       }),
     });
-    if (!r.ok) console.error("inbox copy failed", r.status, await r.text());
+    if (r.ok) {
+      await markInbox(env, id, "ok");
+    } else {
+      const t = (await r.text()).slice(0, 200);
+      console.error("inbox copy failed", r.status, t);
+      await markInbox(env, id, `failed ${r.status}: ${t}`);
+    }
   } catch (e) {
     console.error("inbox copy error", e);
+    await markInbox(env, id, `error: ${String(e).slice(0, 200)}`);
+  }
+}
+
+// 受付箱に入れられたかどうかを D1 に書いておく（うまくいかないときの手がかり）
+async function markInbox(env, id, status) {
+  if (!id) return;
+  try {
+    await env.DB.prepare(`UPDATE questions SET inbox = ?1 WHERE id = ?2`).bind(status, id).run();
+  } catch (e) {
+    console.error("markInbox", e);
   }
 }
 
