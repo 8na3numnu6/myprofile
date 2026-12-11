@@ -1,7 +1,8 @@
 // 質問フォームの受け付け係（Cloudflare Worker）
 // ・ページや画像はそのまま配信（ASSETS）
 // ・POST /api/question だけここで受け取り、D1 データベース（DB）にしまう
-// ・質問を「読む」窓口は作らない。読むのは Cloudflare の管理画面（D1 → Console）から
+// ・GITHUB_TOKEN（秘密）があれば、非公開の受付箱 INBOX_REPO に Issue としてコピーを入れる
+// ・質問を「読む」窓口はページには作らない。読むのは受付箱か Cloudflare の管理画面（D1 → Console）
 
 const MAX_LEN = 300;
 const PER_SENDER = 3;   // 同じ通信元から 10分に3通まで
@@ -37,7 +38,7 @@ async function ensureTable(db) {
   tableReady = true;
 }
 
-async function handleQuestion(request, env) {
+async function handleQuestion(request, env, ctx) {
   if (!env.DB) return json(503, { error: "not_ready" });
 
   // よそのサイトからの送信はお断り
@@ -77,20 +78,50 @@ async function handleQuestion(request, env) {
   if (sender && mine.results[0].n >= PER_SENDER) return json(429, { error: "slow_down" });
   if (all.results[0].n >= PER_ALL) return json(429, { error: "busy" });
 
-  await env.DB.prepare(`INSERT INTO questions (body, created_at, sender) VALUES (?1, ?2, ?3)`)
+  const res = await env.DB.prepare(`INSERT INTO questions (body, created_at, sender) VALUES (?1, ?2, ?3)`)
     .bind(body, now, sender)
     .run();
+
+  // 非公開の受付箱（GitHub の Issue）にもコピーを入れる。失敗しても質問は D1 に残っている
+  if (env.GITHUB_TOKEN && env.INBOX_REPO) {
+    ctx.waitUntil(copyToInbox(env, res.meta && res.meta.last_row_id, body, now));
+  }
 
   return json(200, { ok: true });
 }
 
+async function copyToInbox(env, id, body, now) {
+  const when = new Date((now + 9 * 3600) * 1000).toISOString().replace("T", " ").slice(0, 16) + " (JST)";
+  const short = [...body.replace(/\s+/g, " ")].slice(0, 40).join("");
+  const api = (env.INBOX_API || "https://api.github.com").replace(/\/$/, "");
+  try {
+    const r = await fetch(`${api}/repos/${env.INBOX_REPO}/issues`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        accept: "application/vnd.github+json",
+        "x-github-api-version": "2022-11-28",
+        "content-type": "application/json",
+        "user-agent": "myprofile-question-worker",
+      },
+      body: JSON.stringify({
+        title: `Q${id ?? ""}: ${short}`,
+        body: `${body}\n\n---\n届いた日時: ${when}\nD1 id: ${id ?? "?"}`,
+      }),
+    });
+    if (!r.ok) console.error("inbox copy failed", r.status, await r.text());
+  } catch (e) {
+    console.error("inbox copy error", e);
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/question") {
       if (request.method !== "POST") return json(405, { error: "method_not_allowed" });
       try {
-        return await handleQuestion(request, env);
+        return await handleQuestion(request, env, ctx);
       } catch (e) {
         console.error(e);
         return json(500, { error: "server_error" });

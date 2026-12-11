@@ -79,6 +79,14 @@ dl.book{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
 .ok{font-family:"Pixelify Sans",sans-serif;font-size:18px}
 
 
+/* 届いた質問と答え */
+.qa{margin:0;display:grid;gap:14px}
+.qai{padding:14px 16px;background:var(--card);border-left:4px solid var(--ink)}
+.qai dt{font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.qai dd{margin:6px 0 0;color:#c9c8c3;overflow-wrap:anywhere;white-space:pre-line}
+.qai time{display:block;margin-top:6px;font-size:13px;color:var(--mid)}
+#qaMore{margin-top:16px}
+
 /* 質問フォーム */
 .qform{background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 #2a2a2c;padding:18px;position:relative}
 .qform::before,.qform::after{content:"";position:absolute;width:8px;height:8px;background:var(--ink);top:-5px;left:-5px}
@@ -168,10 +176,10 @@ footer{padding:40px 0 56px;text-align:center;color:var(--mid);font-size:13px;bor
 
 <section class="band" id="ask">
   <h2>最近の質問</h2>
-  <div class="row" style="grid-template-columns:minmax(0,1fr);border:0">
-    <dt style="font-size:16px;color:var(--ink)">Q. 最近びっくりしたことは？</dt>
-    <dd style="color:#c9c8c3">A. 遊び尽くしたMMORPGがサービス終了してから、まだたった10年しか経ってないこと。</dd>
-  </div>
+  <dl class="qa" id="qaList">
+    <div class="qai"><dt>Q. 最近びっくりしたことは？</dt><dd>A. 遊び尽くしたMMORPGがサービス終了してから、まだたった10年しか経ってないこと。</dd></div>
+  </dl>
+  <button class="btn" id="qaMore" type="button" hidden>もっと見る</button>
 </section>
 
 <section class="band" id="ask-form">
@@ -351,6 +359,18 @@ const rules=[
 ];
 document.getElementById('ruleList').innerHTML=rules.map(([m,t])=>`<li><span class="ok">${m}</span><span>${t}</span></li>`).join('');
 
+
+
+/* 最近の質問（qa.json から並べる。新しいものが先頭） */
+const qaList=document.getElementById('qaList'),qaMore=document.getElementById('qaMore');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let qaAll=[],qaShown=5;
+const qaRender=()=>{
+  qaList.innerHTML=qaAll.slice(0,qaShown).map(x=>`<div class="qai"><dt>Q. ${esc(x.q)}</dt><dd>A. ${esc(x.a)}</dd>${x.date?`<time datetime="${esc(x.date)}">${esc(x.date.replace(/-/g,'.'))}</time>`:''}</div>`).join('');
+  qaMore.hidden=qaAll.length<=qaShown;
+};
+qaMore.addEventListener('click',()=>{qaShown+=5;qaRender()});
+fetch('qa.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d)&&d.length){qaAll=d;qaRender()}}).catch(()=>{});
 
 /* 質問フォーム（送り先は同じサイトの /api/question） */
 const form=document.getElementById('qform'),ta=document.getElementById('qbody'),hp=document.getElementById('qweb'),
