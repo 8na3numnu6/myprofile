@@ -369,7 +369,7 @@ const qaList=document.getElementById('qaList'),qaMore=document.getElementById('q
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let qaAll=[],qaShown=5;
 const qaRender=()=>{
-  qaList.innerHTML=qaAll.slice(0,qaShown).map(x=>`<div class="qai"><dt>Q. ${esc(x.q)}</dt><dd>A. ${esc(x.a)}</dd>${x.date?`<time datetime="${esc(x.date)}">${esc(x.date.replace(/-/g,'.'))}</time>`:''}</div>`).join('');
+  qaList.innerHTML=qaAll.slice(0,qaShown).map(x=>`<div class="qai"><dt>Q. ${esc(x.q)}</dt><dd>A. ${esc(x.a)}</dd>${x.date?`<time datetime="${esc(x.date)}">${esc(String(x.date).replace(/-/g,'.'))}</time>`:''}</div>`).join('');
   qaMore.hidden=qaAll.length<=qaShown;
 };
 qaMore.addEventListener('click',()=>{qaShown+=5;qaRender()});
