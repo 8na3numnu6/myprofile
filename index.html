@@ -59,8 +59,9 @@ h2::before{content:"";width:14px;height:14px;background:var(--ink);transform:rot
 .card b{display:block;font-weight:400;font-size:20px;margin-bottom:6px}
 .card p{margin:0;color:#c9c8c3;font-size:15px}
 .ico{width:32px;height:32px;margin-bottom:10px;image-rendering:pixelated}
-.ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-.ct b{margin:0!important}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-height:40px}
+.ct .ico{margin-bottom:0}
+.card b{white-space:nowrap}
 .more{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:2px solid var(--ink);text-decoration:none;font-size:14px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .more:hover,.more:focus-visible{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);background:var(--ink);color:var(--bg);outline:none}
 
@@ -238,7 +239,7 @@ const does=[
  ["star","コスプレ","「可愛い！」と思ったら、なんでもやる派。","cosplay","写真 ▸"],
  ["heart","ゲーム","なんでも遊ぶ雑食ゲーマー。LoLを上手くなりたいと思ってる。"]
 ];
-document.getElementById('doesList').innerHTML=does.map(([i,t,d,h,l])=>`<div class="card">${ico(i)}<div class="ct"><b>${t}</b>${h?`<a class="more" href="#${h}">${l}</a>`:''}</div><p>${d}</p></div>`).join('');
+document.getElementById('doesList').innerHTML=does.map(([i,t,d,h,l])=>`<div class="card"><div class="ct">${ico(i)}${h?`<a class="more" href="#${h}">${l}</a>`:''}</div><b>${t}</b><p>${d}</p></div>`).join('');
 
 /* ── 置き場の作品リスト
    写真・絵を足すときはここに { src:"ファイル名", t:"タイトル", n:"ひとこと" } を追加 ── */
