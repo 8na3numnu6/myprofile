@@ -6,7 +6,7 @@ X（@teraco__）で新しくフォローしてくれた人向けの自己紹介�
 ## ファイル
 - `index.html` … ページ本体（プロフィール、#cosplay 写真置き場、#illust イラスト置き場、質問フォーム）
 - `config.js` … Supabase の URL と公開キー（ここだけ書き換える）
-- `supabase/setup.sql` … Supabase の SQL Editor で1回実行する設定
+- Supabase の設定SQLはリポジトリには置かない（控えはプロジェクトのファイル置き場）
 - `photos/`、`icon.jpg` … 画像
 
 ## 写真・イラストを足すとき
