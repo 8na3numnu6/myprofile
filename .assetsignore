@@ -1,0 +1,6 @@
+.git
+.nojekyll
+.assetsignore
+wrangler.jsonc
+README.md
+supabase

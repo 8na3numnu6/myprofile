@@ -1,0 +1,6 @@
+// Cloudflare に「このフォルダをそのまま公開してね」と伝える設定（ビルドなし）
+{
+  "name": "myprofile",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}
