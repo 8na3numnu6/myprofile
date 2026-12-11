@@ -3,7 +3,7 @@
   "name": "myprofile",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "vars": { "INBOX_REPO": "8na3numnu6/myprofile-inbox" },
+  "vars": { "INBOX_REPO": "8na3numnu6/myprofile-inbo" },
   "assets": { "directory": "./", "binding": "ASSETS" },
   "d1_databases": [
     {

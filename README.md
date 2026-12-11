@@ -23,6 +23,6 @@ Cloudflare の管理画面 → Storage & Databases → D1 → `myprofile-questio
 （IPそのものは保存せず、日ごとに変わる目印だけ保存）
 
 ## 質問をClaudeで管理する流れ
-1. 質問が届くと worker.js が D1 にしまい、非公開リポジトリ `8na3numnu6/myprofile-inbox` に Issue としてコピー（Cloudflare の秘密変数 `GITHUB_TOKEN` が必要。Issues: Read and write だけの鍵）
+1. 質問が届くと worker.js が D1 にしまい、非公開リポジトリ `8na3numnu6/myprofile-inbo` に Issue としてコピー（Cloudflare の秘密変数 `GITHUB_TOKEN` が必要。Issues: Read and write だけの鍵）
 2. Claude に「質問見せて」→ 受付箱の Issue を一覧
 3. 「これにこう答えて」→ Claude が `qa.json` の先頭に足して push → Cloudflare が自動で更新、Issue は閉じる
