@@ -66,7 +66,7 @@ h2::before{content:"";width:14px;height:14px;background:var(--ink);transform:rot
 @media(prefers-reduced-motion:reduce){.bat{animation:none}}
 
 /* 何する人 */
-.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .card{background:var(--card);border:2px solid var(--line);padding:18px}
 .card b{display:block;font-weight:400;font-size:20px;margin-bottom:6px}
 .card p{margin:0;color:#c9c8c3;font-size:15px}
@@ -286,13 +286,15 @@ document.getElementById('scene').innerHTML=`${stars}${moon}${crater}${ground}`+
 const icons={
  pen:["......##",".....###","....###.","...###..","..###...",".###....","##......","#......."],
  star:["...##...","...##...","########",".######.","..####..",".##..##.","##....##","........"],
- heart:[".##..##.","########","########","########",".######.","..####..","...##...","........"]
+ heart:[".##..##.","########","########","########",".######.","..####..","...##...","........"],
+ yoyo:["..####..",".##..##.","##.##.##","#.####.#","#.####.#","##.##.##",".##..##.","..####.."]
 };
 const ico=n=>`<svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges">${px(icons[n],0,0,1,'#ecebe6')}</svg>`;
 const does=[
  ["pen","お絵描き","女の子の絵をよく描いてるよ。","illust","イラスト ▸"],
  ["star","コスプレ","「可愛い！」と思ったら、なんでもやる派。","cosplay","写真 ▸"],
- ["heart","ゲーム","なんでも遊ぶ雑食ゲーマー。LoLを上手くなりたいと思ってる。"]
+ ["heart","ゲーム","なんでも遊ぶ雑食ゲーマー。LoLを上手くなりたいと思ってる。"],
+ ["yoyo","ヨーヨー","使用機種：アンビション,出雲(プロト)<br>下手の横好きの王様"]
 ];
 document.getElementById('doesList').innerHTML=does.map(([i,t,d,h,l])=>`<div class="card"><div class="ct">${ico(i)}${h?`<a class="more" href="#${h}">${l}</a>`:''}</div><b>${t}</b><p>${d}</p></div>`).join('');
 
